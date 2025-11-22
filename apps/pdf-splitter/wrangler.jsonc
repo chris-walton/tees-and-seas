@@ -1,0 +1,34 @@
+{
+	"$schema": "https://developers.cloudflare.com/workers/tools/wrangler/config-schema.json",
+	"name": "pdf-splitter-apple",
+	"main": "src/index.ts",
+	"account_id": "ce9999d7d59fce98a0bc0e7911cb6e1f",
+	"compatibility_date": "2025-10-11",
+	"observability": {
+		"enabled": true,
+		"head_sampling_rate": 1
+	},
+	"limits": {
+		"cpu_ms": 50000,
+		"memory_mb": 512
+	},
+	"workflows": [
+		{
+			"name": "process-pdf-apple",
+			"binding": "PROCESS_PDF",
+			"class_name": "ProcessPdfWorkflow"
+		}
+	],
+	"ai": { "binding": "AI" },
+	"r2_buckets": [
+		{
+			"binding": "PDF_BUCKET",
+			"bucket_name": "tees-and-seas-dev",
+			"remote": true
+		}
+	],
+	"vars": {
+		"OPENAI_API_BASE": "https://gateway.ai.cloudflare.com/v1/ce9999d7d59fce98a0bc0e7911cb6e1f/tees-and-seas/openai",
+		"OPENAI_MODEL": "gpt-5-mini"
+	}
+}

@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.claude/
+_playground/
+_old/
+
+# Build outputs
+dist/
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# IDE
+.vs/
+.vscode/
+.idea/
+.app/
+*.user
+*.suo
+
+# Environment
+.env
+.env.local
+.env.*.local
+appsettings.Development.json
+*.tsbuildinfo
+.dev
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Turbo
+.angular/
+.turbo/
+.wrangler/
+syncfusion-license.txt
+.npmrc
+.dev.vars
+.retired
+.test-data/

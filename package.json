@@ -1,0 +1,29 @@
+{
+	"name": "pm-empower",
+	"version": "1.0.0",
+	"private": true,
+	"packageManager": "pnpm@10.14.0",
+	"scripts": {
+		"postinstall-old": "npx syncfusion-license activate",
+		"dev": "turbo run dev",
+		"build": "turbo run build",
+		"test": "turbo run test",
+		"lint": "turbo run lint",
+		"clean": "turbo run clean",
+		"clean:cache": "rm -rf node_modules/.cache && turbo daemon clean",
+		"clean:all": "pnpm clean:cache && pnpm clean && rm -rf node_modules/.pnpm",
+		"db:migrate": "pnpm --filter database migrate",
+		"db:seed": "pnpm --filter database seed",
+		"pre_dev": "npx syncfusion-license activate",
+		"sync": "cd apps/site && rm -rf .angular && npx syncfusion-license activate",
+		"reset": "pnpm run clean:all && pnpm install && pnpm run sync"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.3.6",
+		"turbo": "^2.6.1",
+		"typescript": "^5.9.3"
+	},
+	"engines": {
+		"node": ">=24.0.0"
+	}
+}
